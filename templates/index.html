@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroTic - IA Agrícola: Scanner, Alertas y Recomendaciones</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/main.css') }}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-seedling me-2"></i>AgroTic
+            </a>
+            
+            <!-- Botón hamburguesa para móviles -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Menú de navegación -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/">
+                            <i class="fas fa-home me-1"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/calendario">
+                            <i class="fas fa-calendar-alt me-1"></i>Calendario
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/alertas">
+                            <i class="fas fa-exclamation-triangle me-1"></i>Alertas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/recomendaciones">
+                            <i class="fas fa-lightbulb me-1"></i>Recomendaciones
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/diagnostico">
+                            <i class="fas fa-microscope me-1"></i>Scanner IA
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <!-- Hero Section -->
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h1 class="display-4 mb-4">
+                    <i class="fas fa-seedling text-success me-3"></i>
+                    AgroTic
+                </h1>
+                <p class="lead text-muted mb-4">
+                    Asistente agrícola inteligente con IA para diagnosticar enfermedades, predecir condiciones climáticas y recomendar cultivos óptimos para tu territorio
+                </p>
+                <div class="row justify-content-center mb-4">
+                    <div class="col-md-8">
+                        <div class="alert alert-success">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            <strong>Configurado para:</strong> Departamento de Córdoba, Colombia
+                            <br>
+                            <small class="text-muted">
+                                Monitoreo especializado en las condiciones climáticas y agrícolas de la región
+                            </small>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Indicador de Ubicación Detectada -->
+                <div class="row justify-content-center mb-4">
+                    <div class="col-md-8">
+                        <div class="alert alert-info d-flex align-items-center" id="locationIndicator">
+                            <div class="me-3">
+                                <i class="fas fa-crosshairs fa-spin text-primary"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <strong>Ubicación Detectada:</strong> Lorica, Córdoba
+                                <br>
+                                <small class="text-muted">
+                                    <i class="fas fa-satellite-dish me-1"></i>
+                                    Coordenadas: 9.2419°N, 75.8136°W | 
+                                    <i class="fas fa-map me-1"></i>
+                                    Altitud: 7 m.s.n.m. | 
+                                    <i class="fas fa-thermometer-half me-1"></i>
+                                    Temperatura actual: 28°C
+                                </small>
+                            </div>
+                            <div class="ms-2">
+                                <span class="badge bg-success">
+                                    <i class="fas fa-check-circle me-1"></i>Conectado
+                                </span>
+                                <button class="btn btn-sm btn-outline-light ms-2" onclick="detectarUbicacionReal()" title="Actualizar ubicación">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulos Principales -->
+        <div class="row mb-5">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-calendar-alt fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Calendario Agronómico</h5>
+                        <p class="card-text">
+                            Notificaciones inteligentes sobre las mejores fechas para siembra, fertilización y cosecha de cada tipo de cultivo en tu región.
+                        </p>
+                        <a href="/calendario" class="btn btn-primary">
+                            <i class="fas fa-arrow-right me-1"></i>Ver Calendario
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-exclamation-triangle fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="card-title">Sistema de Alertas</h5>
+                        <p class="card-text">
+                            Alertas tempranas sobre inundaciones, sequías y condiciones climáticas adversas que pueden afectar tus cultivos.
+                        </p>
+                        <a href="/alertas" class="btn btn-warning">
+                            <i class="fas fa-arrow-right me-1"></i>Ver Alertas
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Módulos Principales Adicionales -->
+        <div class="row mb-5">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-lightbulb fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="card-title">Recomendación de Cultivos</h5>
+                        <p class="card-text">
+                            Análisis territorial inteligente que recomienda los cultivos más viables y rentables para tu terreno específico.
+                        </p>
+                        <a href="/recomendaciones" class="btn btn-warning">
+                            <i class="fas fa-arrow-right me-1"></i>Ver Recomendaciones
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-body text-center">
+                        <div class="feature-icon mb-3">
+                            <i class="fas fa-microscope fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Diagnóstico por IA</h5>
+                        <p class="card-text">
+                            Scanner inteligente que analiza imágenes, fotos o descripciones de síntomas para diagnosticar enfermedades y plagas en cultivos con precisión.
+                        </p>
+                        <a href="/diagnostico" class="btn btn-primary">
+                            <i class="fas fa-arrow-right me-1"></i>Usar Scanner
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estadísticas Rápidas -->
+        <div class="row mb-5">
+            <div class="col-12">
+                <h3 class="text-center mb-4">
+                    <i class="fas fa-chart-bar text-success me-2"></i>
+                    Estadísticas del Sistema
+                </h3>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card bg-primary text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-seedling fa-2x mb-2"></i>
+                        <h4>5</h4>
+                        <p class="mb-0">Cultivos Disponibles</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card bg-success text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-calendar-check fa-2x mb-2"></i>
+                        <h4>28</h4>
+                        <p class="mb-0">Fases de Cultivo</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card bg-warning text-dark">
+                    <div class="card-body text-center">
+                        <i class="fas fa-exclamation-triangle fa-2x mb-2"></i>
+                        <h4>7</h4>
+                        <p class="mb-0">Tipos de Alertas</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="card bg-info text-white">
+                    <div class="card-body text-center">
+                        <i class="fas fa-clock fa-2x mb-2"></i>
+                        <h4>4</h4>
+                        <p class="mb-0">Módulos Activos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-seedling me-2"></i>AgroTic</h5>
+                    <p class="mb-0">Asistente agrícola inteligente para una agricultura sostenible.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="mb-0">
+                        <i class="fas fa-code me-1"></i>
+                        Desarrollado con Flask y Bootstrap
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

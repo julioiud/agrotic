@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroTic - Calendario Agronómico Inteligente</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="{{ url_for('static', filename='css/calendario.css') }}" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-seedling me-2"></i>AgroTic
+            </a>
+            
+            <!-- Botón hamburguesa para móviles -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Menú de navegación -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">
+                            <i class="fas fa-home me-1"></i>Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/calendario">
+                            <i class="fas fa-calendar-alt me-1"></i>Calendario
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/alertas">
+                            <i class="fas fa-exclamation-triangle me-1"></i>Alertas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/recomendaciones">
+                            <i class="fas fa-lightbulb me-1"></i>Recomendaciones
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/diagnostico">
+                            <i class="fas fa-microscope me-1"></i>Scanner IA
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-5 pt-4">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center mb-4">
+                    <i class="fas fa-calendar-alt text-success me-3"></i>
+                    Calendario Agronómico
+                </h1>
+                <p class="text-center text-muted mb-3">
+                    Planifica y gestiona el ciclo de vida de tus cultivos
+                </p>
+                
+                <!-- Indicador de Ubicación para Calendario -->
+                <div class="row justify-content-center mb-4">
+                    <div class="col-md-8">
+                        <div class="alert alert-success d-flex align-items-center">
+                            <div class="me-3">
+                                <i class="fas fa-map-pin fa-bounce text-success"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <strong>Ubicación de Cultivos:</strong> Lorica, Córdoba
+                                <br>
+                                <small class="text-muted">
+                                    <i class="fas fa-seedling me-1"></i>
+                                    Zona ideal para: Plátano, Arroz, Maíz | 
+                                    <i class="fas fa-calendar-alt me-1"></i>
+                                    Calendario adaptado al clima local
+                                </small>
+                            </div>
+                            <div class="ms-2">
+                                <span class="badge bg-success">
+                                    <i class="fas fa-leaf me-1"></i>Óptimo
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Selector de Cultivo -->
+        <div class="row mb-4">
+            <div class="col-md-6 mx-auto">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-seedling text-success me-2"></i>
+                            Selecciona un Cultivo
+                        </h5>
+                        <select class="form-select" id="cultivoSelect">
+                            <option value="">Selecciona un cultivo...</option>
+                            {% for key, cultivo in cultivos.items() %}
+                            <option value="{{ key }}">{{ cultivo.nombre }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Información del Cultivo -->
+        <div class="row mb-4" id="cultivoInfo" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Información del Cultivo
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h6>Cultivo Seleccionado:</h6>
+                                <p class="fw-bold" id="nombreCultivo"></p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>Ciclo Total:</h6>
+                                <p class="fw-bold" id="cicloTotal"></p>
+                            </div>
+                            <div class="col-md-4">
+                                <h6>Región Recomendada:</h6>
+                                <p class="fw-bold" id="regionCultivo"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Calendario de Fases -->
+        <div class="row" id="calendarioFases" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-tasks me-2"></i>
+                            Cronograma de Fases
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline" id="timeline">
+                            <!-- Las fases se cargarán dinámicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Resumen de Actividades -->
+        <div class="row mt-4" id="resumenActividades" style="display: none;">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">
+                            <i class="fas fa-clipboard-list me-2"></i>
+                            Resumen de Actividades
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Fase</th>
+                                        <th>Descripción</th>
+                                        <th>Fecha Inicio</th>
+                                        <th>Fecha Fin</th>
+                                        <th>Duración</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaActividades">
+                                    <!-- Las actividades se cargarán dinámicamente -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/calendario.js') }}"></script>
+</body>
+</html>

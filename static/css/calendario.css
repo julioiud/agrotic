@@ -1,0 +1,402 @@
+/* CSS específico para el módulo de Calendario Agronómico */
+.timeline {
+    position: relative;
+    padding: 20px 0;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: 50px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--primary-color), var(--success-color));
+    border-radius: 2px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: 35px;
+    top: 15px;
+    width: 30px;
+    height: 30px;
+    background: white;
+    border: 3px solid var(--primary-color);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-marker i {
+    font-size: 14px;
+}
+
+.timeline-content {
+    margin-left: 80px;
+    flex: 1;
+}
+
+.timeline-content .card {
+    border-left: 4px solid var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.timeline-content .card:hover {
+    border-left-color: var(--success-color);
+    transform: translateX(5px);
+}
+
+/* Animaciones para las fases */
+.timeline-item {
+    opacity: 0;
+    transform: translateX(-30px);
+    animation: slideInRight 0.6s ease-out forwards;
+}
+
+.timeline-item:nth-child(1) { animation-delay: 0.1s; }
+.timeline-item:nth-child(2) { animation-delay: 0.2s; }
+.timeline-item:nth-child(3) { animation-delay: 0.3s; }
+.timeline-item:nth-child(4) { animation-delay: 0.4s; }
+.timeline-item:nth-child(5) { animation-delay: 0.5s; }
+.timeline-item:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes slideInRight {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Estilos para el selector de cultivo */
+.form-select {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+/* Estilos para la tabla de actividades */
+.table-responsive {
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.table tbody tr {
+    transition: background-color 0.3s ease;
+}
+
+.table tbody tr:hover {
+    background-color: rgba(40, 167, 69, 0.05);
+}
+
+.table tbody td {
+    vertical-align: middle;
+    border-color: #e9ecef;
+}
+
+/* Badges personalizados */
+.badge {
+    font-size: 0.75rem;
+    padding: 0.5em 0.75em;
+    border-radius: 20px;
+}
+
+/* Responsive - Mobile First */
+@media (max-width: 768px) {
+    /* Timeline móvil */
+    .timeline::before {
+        left: 20px;
+    }
+    
+    .timeline-marker {
+        left: 5px;
+        width: 30px;
+        height: 30px;
+    }
+    
+    .timeline-marker i {
+        font-size: 12px;
+    }
+    
+    .timeline-content {
+        margin-left: 45px;
+    }
+    
+    .timeline-content .card {
+        margin-left: 0;
+        padding: 0.75rem;
+    }
+    
+    .timeline-content .card-body {
+        padding: 0.75rem;
+    }
+    
+    .timeline-content h6 {
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .timeline-content p {
+        font-size: 0.85rem;
+        line-height: 1.3;
+    }
+    
+    .timeline-content small {
+        font-size: 0.75rem;
+    }
+    
+    /* Tabla móvil */
+    .table-responsive {
+        font-size: 0.8rem;
+    }
+    
+    .table thead th {
+        font-size: 0.75rem;
+        padding: 0.5rem 0.25rem;
+    }
+    
+    .table tbody td {
+        padding: 0.5rem 0.25rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Formularios móvil */
+    .form-select {
+        font-size: 16px; /* Evita zoom en iOS */
+        padding: 0.75rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    /* Cards de información móvil */
+    .card {
+        margin-bottom: 1rem;
+    }
+    
+    .card-body {
+        padding: 1rem;
+    }
+    
+    .card-header h5 {
+        font-size: 1rem;
+    }
+    
+    .card-header h6 {
+        font-size: 0.9rem;
+    }
+    
+    /* Badges móvil */
+    .badge {
+        font-size: 0.7rem;
+        padding: 0.3em 0.6em;
+    }
+    
+    /* Botones móvil */
+    .btn {
+        width: 100%;
+        min-height: 44px;
+        font-size: 0.9rem;
+        margin-bottom: 0.5rem;
+    }
+    
+    .btn-group .btn {
+        width: auto;
+        margin-bottom: 0;
+    }
+    
+    /* Alertas móvil */
+    .alert {
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+    }
+    
+    .alert small {
+        font-size: 0.8rem;
+        line-height: 1.3;
+    }
+}
+
+/* Mobile Extra Small */
+@media (max-width: 576px) {
+    .timeline::before {
+        left: 15px;
+    }
+    
+    .timeline-marker {
+        left: 0;
+        width: 25px;
+        height: 25px;
+    }
+    
+    .timeline-content {
+        margin-left: 35px;
+    }
+    
+    .timeline-content .card {
+        padding: 0.6rem;
+    }
+    
+    .timeline-content .card-body {
+        padding: 0.6rem;
+    }
+    
+    .timeline-content h6 {
+        font-size: 0.85rem;
+    }
+    
+    .timeline-content p {
+        font-size: 0.8rem;
+    }
+    
+    .timeline-content small {
+        font-size: 0.7rem;
+    }
+    
+    .table thead th {
+        font-size: 0.7rem;
+        padding: 0.4rem 0.2rem;
+    }
+    
+    .table tbody td {
+        padding: 0.4rem 0.2rem;
+        font-size: 0.75rem;
+    }
+    
+    .card-body {
+        padding: 0.75rem;
+    }
+    
+    .card-header h5 {
+        font-size: 0.9rem;
+    }
+    
+    .card-header h6 {
+        font-size: 0.85rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .form-select {
+        padding: 0.6rem;
+    }
+    
+    .alert {
+        padding: 0.6rem;
+    }
+}
+
+/* Landscape móvil */
+@media (max-width: 768px) and (orientation: landscape) {
+    .timeline::before {
+        left: 18px;
+    }
+    
+    .timeline-marker {
+        left: 3px;
+        width: 28px;
+        height: 28px;
+    }
+    
+    .timeline-content {
+        margin-left: 40px;
+    }
+    
+    .timeline-content .card {
+        padding: 0.6rem;
+    }
+    
+    .timeline-content .card-body {
+        padding: 0.6rem;
+    }
+    
+    .card-body {
+        padding: 0.75rem;
+    }
+    
+    .table thead th {
+        padding: 0.4rem 0.2rem;
+    }
+    
+    .table tbody td {
+        padding: 0.4rem 0.2rem;
+    }
+}
+
+/* Efectos de carga */
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--primary-color);
+    border-top: 2px solid transparent;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Estilos para información del cultivo */
+#cultivoInfo .card-header {
+    background: linear-gradient(45deg, var(--primary-color), var(--success-color));
+}
+
+#calendarioFases .card-header {
+    background: linear-gradient(45deg, #007bff, #0056b3);
+}
+
+#resumenActividades .card-header {
+    background: linear-gradient(45deg, var(--warning-color), #e0a800);
+}
+
+/* Animación de entrada para elementos */
+.fade-in {
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

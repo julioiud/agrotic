@@ -1,0 +1,464 @@
+/* CSS específico para el módulo de Recomendación de Cultivos */
+
+/* Cards de información geográfica */
+.info-card {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 1.5rem;
+    height: 100%;
+    transition: all 0.3s ease;
+    border: 1px solid #e9ecef;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-color: var(--primary-color);
+}
+
+.info-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.info-detail {
+    text-align: center;
+}
+
+.info-detail strong {
+    color: var(--dark-color);
+    font-size: 1.1rem;
+}
+
+/* Cards de recomendación */
+.recomendacion-card {
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.recomendacion-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.recomendacion-card .card-header {
+    border-radius: 10px 10px 0 0;
+    border: none;
+    font-weight: 600;
+}
+
+.recomendacion-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Barras de progreso personalizadas */
+.progress {
+    height: 8px;
+    border-radius: 10px;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    border-radius: 10px;
+    transition: width 0.6s ease;
+}
+
+.progress-bar.bg-success {
+    background: linear-gradient(45deg, #28a745, #20c997) !important;
+}
+
+.progress-bar.bg-primary {
+    background: linear-gradient(45deg, #007bff, #6610f2) !important;
+}
+
+.progress-bar.bg-warning {
+    background: linear-gradient(45deg, #ffc107, #fd7e14) !important;
+}
+
+.progress-bar.bg-danger {
+    background: linear-gradient(45deg, #dc3545, #e83e8c) !important;
+}
+
+/* Métricas de mercado */
+.datos-mercado {
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: 10px;
+    border: 1px solid #e9ecef;
+}
+
+.metric {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.metric i {
+    font-size: 1.5rem;
+    margin-right: 0.75rem;
+    width: 30px;
+    text-align: center;
+}
+
+.metric div {
+    flex: 1;
+}
+
+.metric strong {
+    font-size: 1.1rem;
+    display: block;
+}
+
+.metric small {
+    font-size: 0.8rem;
+}
+
+/* Tags y badges */
+.tags {
+    margin-top: 0.5rem;
+}
+
+.tags .badge {
+    margin-bottom: 0.25rem;
+}
+
+/* Animaciones de carga */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.recomendacion-card {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.recomendacion-card:nth-child(1) { animation-delay: 0.1s; }
+.recomendacion-card:nth-child(2) { animation-delay: 0.2s; }
+.recomendacion-card:nth-child(3) { animation-delay: 0.3s; }
+.recomendacion-card:nth-child(4) { animation-delay: 0.4s; }
+.recomendacion-card:nth-child(5) { animation-delay: 0.5s; }
+
+/* Efectos hover para botones */
+.btn-outline-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+}
+
+/* Indicadores de estado */
+.badge {
+    font-size: 0.8rem;
+    padding: 0.5em 0.75em;
+    border-radius: 20px;
+}
+
+/* Responsive - Mobile First */
+@media (max-width: 768px) {
+    /* Cards de información móvil */
+    .info-card {
+        padding: 1rem;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+    
+    .info-icon {
+        font-size: 1.5rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .info-detail strong {
+        font-size: 1rem;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+    
+    .info-detail small {
+        font-size: 0.8rem;
+        line-height: 1.3;
+    }
+    
+    /* Cards de recomendación móvil */
+    .recomendacion-card {
+        margin-bottom: 1rem;
+    }
+    
+    .recomendacion-card .card-body {
+        padding: 1rem;
+    }
+    
+    .recomendacion-card .card-header h6 {
+        font-size: 0.9rem;
+    }
+    
+    .recomendacion-card .card-header .badge {
+        font-size: 0.7rem;
+        padding: 0.3em 0.6em;
+    }
+    
+    /* Progress bars móvil */
+    .progress {
+        height: 6px;
+        margin-bottom: 0.75rem;
+    }
+    
+    .progress-bar {
+        font-size: 0.6rem;
+    }
+    
+    /* Listas de razones móvil */
+    .list-unstyled li {
+        padding: 0.4rem 0;
+        font-size: 0.85rem;
+        line-height: 1.3;
+    }
+    
+    .list-unstyled li i {
+        width: 14px;
+        font-size: 0.7rem;
+    }
+    
+    /* Métricas de mercado móvil */
+    .metric {
+        flex-direction: column;
+        text-align: center;
+        margin-bottom: 0.75rem;
+    }
+    
+    .metric i {
+        margin-right: 0;
+        margin-bottom: 0.5rem;
+        font-size: 1.2rem;
+    }
+    
+    .metric strong {
+        font-size: 1rem;
+    }
+    
+    .metric small {
+        font-size: 0.75rem;
+    }
+    
+    /* Datos de mercado móvil */
+    .datos-mercado {
+        padding: 0.75rem;
+    }
+    
+    .datos-mercado h6 {
+        font-size: 0.9rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    /* Botones móvil */
+    .btn-outline-primary, .btn-success {
+        width: 100%;
+        margin-bottom: 0.5rem;
+        min-height: 44px;
+        font-size: 0.9rem;
+    }
+    
+    /* Formularios móvil */
+    .form-select {
+        font-size: 16px; /* Evita zoom en iOS */
+        padding: 0.75rem;
+    }
+    
+    /* Alertas móvil */
+    .alert {
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+    }
+    
+    .alert small {
+        font-size: 0.8rem;
+        line-height: 1.3;
+    }
+    
+    /* Badges móvil */
+    .badge {
+        font-size: 0.75rem;
+        padding: 0.4em 0.7em;
+    }
+    
+    /* Tags móvil */
+    .tags .badge {
+        margin-bottom: 0.25rem;
+        font-size: 0.7rem;
+    }
+}
+
+/* Mobile Extra Small */
+@media (max-width: 576px) {
+    .info-card {
+        padding: 0.75rem;
+    }
+    
+    .info-icon {
+        font-size: 1.2rem;
+    }
+    
+    .recomendacion-card .card-body {
+        padding: 0.75rem;
+    }
+    
+    .recomendacion-card .card-header h6 {
+        font-size: 0.85rem;
+    }
+    
+    .datos-mercado {
+        padding: 0.6rem;
+    }
+    
+    .datos-mercado h6 {
+        font-size: 0.85rem;
+    }
+    
+    .metric i {
+        font-size: 1rem;
+    }
+    
+    .metric strong {
+        font-size: 0.9rem;
+    }
+    
+    .list-unstyled li {
+        font-size: 0.8rem;
+    }
+    
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+    }
+    
+    .form-select {
+        padding: 0.6rem;
+    }
+    
+    .alert {
+        padding: 0.6rem;
+    }
+}
+
+/* Landscape móvil */
+@media (max-width: 768px) and (orientation: landscape) {
+    .info-card {
+        padding: 0.5rem;
+    }
+    
+    .recomendacion-card .card-body {
+        padding: 0.75rem;
+    }
+    
+    .datos-mercado {
+        padding: 0.5rem;
+    }
+    
+    .metric {
+        flex-direction: row;
+        text-align: left;
+    }
+    
+    .metric i {
+        margin-right: 0.5rem;
+        margin-bottom: 0;
+    }
+}
+
+/* Efectos de shimmer para loading */
+.shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* Estilos para el indicador de IA */
+.fa-brain {
+    animation: pulse 2s infinite;
+}
+
+/* Efectos de gradiente para headers */
+.card-header.bg-primary {
+    background: linear-gradient(45deg, #007bff, #0056b3) !important;
+}
+
+.card-header.bg-success {
+    background: linear-gradient(45deg, #28a745, #20c997) !important;
+}
+
+.card-header.bg-warning {
+    background: linear-gradient(45deg, #ffc107, #fd7e14) !important;
+}
+
+/* Estilos para listas de razones */
+.list-unstyled li {
+    padding: 0.25rem 0;
+    font-size: 0.9rem;
+}
+
+.list-unstyled li i {
+    width: 16px;
+}
+
+/* Efectos de transición suaves */
+.card, .info-card, .btn {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Estilos para el selector de cultivos */
+.form-select {
+    border-radius: 10px;
+    border: 2px solid #e9ecef;
+    transition: all 0.3s ease;
+}
+
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Efectos de profundidad */
+.card {
+    position: relative;
+    overflow: hidden;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-color), var(--success-color));
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.card:hover::before {
+    transform: scaleX(1);
+}
